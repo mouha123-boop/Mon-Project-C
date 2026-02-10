@@ -1,0 +1,172 @@
+Procedure     Afficer_candidats(Tp:tableau d'entier,nc entier) :reel
+variables i, j, nb
+Pour i allant de 0 à (nc − 1) faire
+	Pour j allant de i + 1 à nc faire
+	 Si Tp[i] > Tp[j] alors
+	  nb ← Tp[i];
+	  Tp[i] ← Tp[j];
+	  Tp[j] ← nb;
+	 FinSi;
+	FinPour;
+FinPour;
+	Ecrire ("Classement des candidats par ordre croissant");
+	Pour i allant de 1 à nc faire
+		Ecrire("Candidat ", i, " : ", Tp[i], " voix");
+	FinPour;
+
+FinProcedre;
+
+
+
+
+Procédure Afficher_candidats(Nb_VX[],nc)
+Variables
+ i,j,tmp : Entier
+Pour i de 0 à nc-2
+	Pour j de i+1 à nc-1
+		Si Nb_VX[i] > Nb_VX[j] Alors
+			tmp ← Nb_VX[i]
+			Nb_VX[i] ← Nb_VX[j]
+			Nb_VX[j] ← tmp
+		FinSi
+	FinPour
+FinPour
+		Pour i allant de 0 à (nc-1)
+			Ecrire ("Candidat", i+1, ":", Nb_VX[i], "voix");
+		FinPour;
+FinProcedure;
+
+
+
+Fonction        top3_des_zones(bn[] :tableau d'entier,n entier) : entier
+variable 
+i : entier;
+	Ecrire("Top 3 zones avec le plus de bulletins nuls");
+
+		Ecrire("les trois premières zones");
+
+			Pour i allant de 1 à 3 tant que i ≤ n faire
+
+				Ecrire("Zone ", i, " : ", bn[i], " bulletins nuls");
+
+			FinPour
+
+FinFontion;
+
+
+
+Fonction pourcentage_sve(sve : entier,nv : entier): Réel
+variable
+	Si nv = 0 Alors
+	Retourner 0;
+		Sinon
+		Retourner (sve/nv)*100;
+	FinSi;
+FinFonction;
+
+
+Fonction taux_participation(nv entier,ne entier): Réel
+variable
+	Si ne = 0 Alors
+	Retourner 0
+	Sinon
+	Retourner (nv/ne)*100;
+	FinSi;
+FinFonction;
+
+
+Algorithme                  Gestion_Elections
+Variables
+r,d,c,cv,bv,nc,ne : Entier;
+i,j,k,l,m,n : Entier;
+bn,sve,nv : Entier;
+total_nv : Entier;
+total_bn: Entier;
+total_sve : Entier;
+Nb_VX[10] : Entier;
+T_V_cand[10] : Entier;
+T_bn_region[10] : Entier;
+T_nv_region[10] : Entier;
+
+Début
+Ecrire ("Saisi le nombre de regions :");
+Lire(r)
+si(r>Max) alors
+Ecrire("Erreur le nombre de regions ne peut pas depasser le maximuum");
+Ecrire ("Saisi le nombre de candidats :");
+Lire (nc);
+si(nc>10) alors
+Ecrire("Erreur le nombre de candidat ne peut pas depasser 10");
+Ecrire ("Saisi le nombre total d'electeurs :");
+Lire (ne)
+
+Pour i allant de 0 à (nc-1) faire
+	T_V_cand[i] ← 0;
+FinPour;
+
+	Pour i allant de 0 à (r-1) faire
+		T_bn_region[i] ← 0;
+		T_nv_region[i] ← 0;
+	FinPour;
+
+	total_nv ← 0
+	total_bn ← 0
+	total_sve ← 0
+
+Pour i allant de 0 à (r-1) faire
+	Ecrire ("Region", i+1);
+	Ecrire ("Saisi le nombre de departements :");
+	Lire (d);
+finpou;
+	Pour j allant de 0 à (d-1) faire
+		Ecrire ("Departement", j+1);
+		Ecrire ("Saisi le nombre de communes :");
+		Lire (c);
+	finpor;
+			Pour k allant de 0 à (c-1) faire
+				Ecrire ("Commune", k+1);
+				Ecrire ("Saisi le nombre de centres :");
+				Lire (cv);
+			finpour;
+				Pour l allant de 0 à (cv-1) faire
+					Ecrire ("Centre", l+1);
+					Ecrire ("Saisi le nombre de bureaux :");
+					Lire (bv);
+				finpour;
+					Pour m allant de 0 à (bv-1) faire
+						Ecrire ("Bureau", m+1)
+						Ecrire ("Sasi l nombre de bulletins nuls :");
+						Lire (bn);
+						Ecrire ("Saisi le nombre de suffrages valablement exprimes :");
+						Lire (sve);
+					finpour;
+						nv ← bn + sve;
+						T_bn_region[i] ← T_bn_region[i] + bn;
+						T_nv_region[i] ← T_nv_region[i] + nv;
+						total_bn ← total_bn + bn;
+						total_sve ← total_sve + sve;
+						total_nv ← total_nv + nv;
+						Pour n allant de 0 à (nc-1) faire
+							Ecrire ("Saisi les voix du candidat", n+1);
+							Lire (Nb_VX[n]);
+							T_V_cand[n] ← T_V_cand[n] + Nb_VX[n]
+						finpour;
+
+							Ecrire ("RESULTATS NATIONAUX");
+							Ecrire "Total votants :", total_nv
+							Ecrire "Total bulletins nuls :", total_bn
+							Ecrire "Total SVE :", total_sve
+
+							Ecrire "Taux de participation national :",
+							taux_participation(total_nv,ne)
+							Ecrire ("Pourcentage SVE national :");
+							pourcentage_sve(total_sve,total_nv);
+
+							Ecrire ("Voix par candidat (non triees)");
+								Pour i allant de 0 à (nc-1) faire
+									Ecrire ("Candidat", i+1, ":", T_V_cand[i]);
+								FinPour;
+
+								Afficher_candidats(T_V_cand,nc);
+Fin;
+
